@@ -1,0 +1,21 @@
+{
+    "rewrites": [
+        {
+            "source": "/privacy.html",
+            "destination": "/privacy.html"
+        },
+        {
+            "source": "/terms.html",
+            "destination": "/terms.html"
+        },
+        {
+            "source": "/((?!.*\\.).*)",
+            "destination": "/"
+        }
+    ],
+    "build": {
+        "env": {
+            "NODE_VERSION": "20"
+        }
+    }
+}

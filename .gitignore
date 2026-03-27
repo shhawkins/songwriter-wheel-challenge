@@ -1,0 +1,57 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist
+dist-ssr
+.vite
+*.tsbuildinfo
+
+# Dependencies
+node_modules
+
+# AI agent / coding assistant files
+.agent
+.claude/
+CLAUDE.md
+claude-code-starter-guide.md
+session-prompts.md
+
+# Planning, tasks, and development documents
+/planning
+/docs/planning
+TASKS*
+TODO*
+NOTES*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.local
+
+# Deployment
+.vercel
+
+# Test coverage
+coverage

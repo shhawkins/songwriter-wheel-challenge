@@ -1,0 +1,486 @@
+@import "tailwindcss";
+
+/* Load custom theme configuration */
+@config "../tailwind.config.js";
+
+/* Theme customizations for Tailwind v4 */
+@theme {
+  /* Custom colors */
+  --color-bg-primary: #0d0d12;
+  --color-bg-secondary: #16161d;
+  --color-bg-tertiary: #1e1e28;
+  --color-bg-elevated: #282833;
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #9898a6;
+  --color-text-muted: #5c5c6e;
+
+  --color-accent-primary: #6366f1;
+  --color-accent-glow: rgba(99, 102, 241, 0.4);
+
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.15);
+
+  /* Custom fonts */
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+:root {
+  --bg-primary: #0d0d12;
+  --bg-secondary: #16161d;
+  --bg-tertiary: #1e1e28;
+  --bg-elevated: #282833;
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #9898a6;
+  --text-muted: #5c5c6e;
+
+  --accent-primary: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.4);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.15);
+
+  /* iOS Safe Area Insets */
+  --safe-area-inset-top: env(safe-area-inset-top);
+  --safe-area-inset-right: env(safe-area-inset-right);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom);
+  --safe-area-inset-left: env(safe-area-inset-left);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Prevent scrolling on body */
+
+  /* Background color matches footer for seamless safe area on iPad */
+  background-color: #282833;
+
+  /* Prevent pull-to-refresh and overscroll bounce on iOS */
+  overscroll-behavior: none;
+
+  /* NOTE: DO NOT add touch-action: none here - it breaks input focus on iOS Safari */
+
+  /* Improve touch scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+
+  /* Prevent text size adjustment on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* DISALLOW SELECTION GLOBALLY */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* On mobile, fix position to prevent address bar issues */
+@media (max-width: 767px) {
+
+  html,
+  body {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Disable tap highlight on iOS */
+  -webkit-tap-highlight-color: transparent;
+
+  /* Disable callout on long press */
+  -webkit-touch-callout: none;
+}
+
+/* Fix Supabase Auth UI inputs */
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+/* Fix buttons (including Google Sign In) and links */
+button,
+a,
+[role="button"] {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* On mobile use dynamic viewport height and fill available space */
+@media (max-width: 767px) {
+
+  html,
+  body {
+    height: 100vh;
+    height: 100dvh;
+    /* Dynamic viewport height */
+  }
+
+  #root {
+    height: 100vh;
+    height: 100dvh;
+    /* Use dynamic viewport that accounts for Safari address bar */
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* iOS Standalone PWA Mode - properly fill the bottom safe area */
+@media (display-mode: standalone) {
+
+  html,
+  body {
+    /* In standalone mode, use footer color so safe area blends with playback controls */
+    background-color: var(--bg-elevated);
+    /* Prevent scrolling */
+    overflow: hidden;
+  }
+
+  #root {
+    /* Extend to fill available space */
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) {
+
+  html,
+  body {
+    overflow: hidden;
+    /* Use svh (small viewport height) for Safari on iPad/tablets - most reliable */
+    /* svh always gives the viewport without address bar, dvh changes dynamically */
+    height: 100vh;
+    height: 100svh;
+  }
+
+  #root {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--bg-elevated);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* iOS-specific optimizations */
+@supports (-webkit-touch-callout: none) {
+
+  /* Better touch target sizes for iOS (min 44x44px) */
+  /* Exclude small buttons with .no-touch-enlarge class */
+  button:not(.no-touch-enlarge),
+  a:not(.no-touch-enlarge),
+  input[type="button"]:not(.no-touch-enlarge),
+  input[type="submit"]:not(.no-touch-enlarge),
+  .touch-target:not(.no-touch-enlarge) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve momentum scrolling */
+  .overflow-auto,
+  .overflow-y-auto,
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent zoom on input focus */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Mobile-specific styles */
+@media (max-width: 767px) {
+
+  /* Increase minimum touch targets */
+  button:not(.no-touch-enlarge) {
+    min-height: 30px;
+    padding: 0.5rem 0.5rem;
+  }
+
+  /* Better spacing for mobile */
+  .px-3 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Prevent text selection on interactive elements */
+  .chord-wheel,
+  .timeline,
+  .controls {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Reset WebKit button appearance */
+button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+/* Active state feedback for touch - OPACITY ONLY to prevent layout shifts canceling clicks */
+button:active,
+.touch-feedback:active {
+  opacity: 0.7;
+  transition: opacity 0.1s ease;
+}
+
+/* Ensure focus/active states don't override border-radius */
+button:focus,
+button:active {
+  outline: none;
+}
+
+/* Hide scrollbar utility - for horizontal scroll containers */
+.scrollbar-hide,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}
+
+/* Mobile timeline drawer styles */
+@media (max-width: 767px) {
+  .mobile-timeline-drawer {
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Draggable element utility - prevents all forms of text selection on touch devices */
+.draggable-element {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure child elements of draggables also don't trigger selection */
+.draggable-element * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Modal animation utilities */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out forwards;
+}
+
+/* Global state for dragging modal */
+.dragging-modal,
+.dragging-modal * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* Global state for dragging knob - prevent cursor flicker */
+.dragging-knob {
+  cursor: ns-resize !important;
+}
+
+/* iOS PWA Standalone - ensure modals don't get cut off at bottom */
+@media (display-mode: standalone) {
+
+  /* Portaled modals should respect bottom safe area */
+  [data-instrument-controls],
+  .voice-selector-menu {
+    /* Ensure these don't get positioned below the safe area */
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);
+  }
+}
+
+/* ==========================================================================
+   Glassmorphism Panel Utilities
+   ========================================================================== */
+
+.glass-panel {
+  background: rgba(40, 40, 51, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.glass-panel-compact {
+  background: rgba(40, 40, 51, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 0.75rem;
+}
+
+.glass-panel-light {
+  background: rgba(40, 40, 51, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Global drag state */
+body.dragging-modal {
+  user-select: none;
+  cursor: grabbing !important;
+}
+
+/* Voicings section highlight animation */
+@keyframes voicings-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    background-color: transparent;
+  }
+
+  50% {
+    box-shadow: 0 0 30px 8px rgba(99, 102, 241, 0.6), inset 0 0 20px rgba(99, 102, 241, 0.15);
+    background-color: rgba(99, 102, 241, 0.12);
+  }
+}
+
+.voicings-highlight {
+  animation: voicings-pulse 0.6s ease-in-out 3;
+}
+
+/* Wheel drag-to-slot hover highlight */
+.wheel-drag-over {
+  border: 2px solid var(--accent-primary) !important;
+  background-color: var(--accent-glow) !important;
+  transform: scale(1.05);
+  transition: all 0.15s ease-out;
+}
+
+/* ==========================================================================
+   Writing Challenge Animations
+   ========================================================================== */
+
+/* Blinking typewriter caret */
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.animate-caret { animation: caret-blink 1.1s step-end infinite; }
+
+/* Subtle intermittent wiggle for the mini challenge wheel button */
+@keyframes wheel-wiggle {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  93% { transform: rotate(-6deg); }
+  94% { transform: rotate(6deg); }
+  95% { transform: rotate(-4deg); }
+  96% { transform: rotate(4deg); }
+  97% { transform: rotate(-2deg); }
+  98% { transform: rotate(0deg); }
+}
+.animate-wheel-wiggle { animation: wheel-wiggle 8s ease-in-out infinite; }
+
+/* Shimmer sweep across the mini wheel */
+@keyframes wheel-shimmer {
+  0%, 88% { transform: translateX(-120%) rotate(25deg); }
+  93%, 100% { transform: translateX(220%) rotate(25deg); }
+}
+.animate-wheel-shimmer {
+  animation: wheel-shimmer 8s ease-in-out infinite;
+  width: 40%;
+  height: 200%;
+  top: -50%;
+  left: 0;
+}
+
+/* Confetti burst for unlock notifications */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(160px) rotate(360deg); opacity: 0; }
+}
+.animate-confetti-fall { animation: confetti-fall 1.8s ease-out forwards; }
