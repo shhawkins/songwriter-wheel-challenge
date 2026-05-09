@@ -20,12 +20,22 @@ claude-code-starter-guide.md
 session-prompts.md
 
 # Planning, tasks, and development documents
+# Patterns are anchored to repo root (/) so they don't accidentally match
+# source files on case-insensitive filesystems (e.g. NotesModal.tsx).
 /planning
 /docs/planning
-TASKS*
-TODO*
-NOTES*
+/TASKS*
+/TODO*
+/NOTES*
 TRAINING.MD
+THOUGHTS.md
+
+# DataAnnotation training task workflow artifacts
+.opencode/
+opencode.json
+problem.txt
+problem_checker_results.md
+da_training_project_tests/
 
 # Logs
 logs
